@@ -24,3 +24,6 @@
 | KPU table on phone: 3 tight columns, times wrap 4 lines | Things, Timepage | S | done: stacked rows |
 | Nav underline stuck on Plan while reading KPU | Linear | S | done |
 | Final `apple` skill pass, light + dark + phone | — | S | done: 44px buttons, 8pt gaps, chart chips 36/44px |
+
+## Ingested 2026-12-22
+- [ ] (Note "Plan") Refresh it a little, continuing with the plan. Details are in the vault, `school.md`.
