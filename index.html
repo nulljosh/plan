@@ -70,7 +70,7 @@
       <p class="label">ENGL 1100 · University Writing</p>
       <p class="when-big">Wed Jan 6, 10:00am</p>
       <p class="where">KPU Langley, East building, room 2590 · Brian Swail · until 12:50pm</p>
-      <p class="count-down" id="countdown" data-at="2027-01-06T10:00:00-08:00"></p>
+      <p class="count-down" id="countdown" data-end="2027-01-06T12:50:00-08:00"></p>
     </div>
   </div>
 
@@ -360,8 +360,31 @@
 })();
 </script>
 <script>
-(function(){var el=document.getElementById('countdown');if(!el)return;var d=Math.ceil((new Date(el.dataset.at)-new Date())/864e5);
-el.textContent=d>1?'In '+d+' days':d===1?'Tomorrow':d===0?'Today':'';})();
+// Up next: the card in the HTML is the first stop. Once a stop's end time passes, the next one takes over, in the hero too.
+(function(){
+  var el=document.getElementById('countdown');if(!el)return;
+  var STOPS=[ // end, heading, label, when, where, hero line
+    ['2027-01-07T18:50:00-08:00','First business class','BUSI 1110 · Fundamentals of Business in Canada','Thu Jan 7, 4:00pm','KPU Langley, East building, room 1515 · until 6:50pm','Next: BUSI 1110 starts Jan 7'],
+    ['2027-01-12T15:50:00-08:00','First math class','BUQU 1130 · Business Mathematics','Tue Jan 12, 1:00pm','KPU Langley, East building, room 1515 · until 3:50pm','Next: BUQU 1130 starts Jan 12'],
+    ['2027-01-21T23:59:00-08:00','Tuition due','KPU · Spring 2027','Thu Jan 21','$1,961.78. StudentAid BC grants should cover it.','Next: KPU tuition due Jan 21'],
+    ['2027-04-20T15:00:00-07:00','First final exam','BUQU 1130 · Final exam','Tue Apr 20, 12:00pm','KPU Langley, East building, room 1515 · until 3:00pm','Next: KPU exams start Apr 20'],
+    ['2027-04-21T11:30:00-07:00','Second final exam','ENGL 1100 · Final exam','Wed Apr 21, 8:30am','KPU Langley, East building, room 2590 · until 11:30am','Next: ENGL 1100 exam Apr 21'],
+    ['2027-04-22T18:30:00-07:00','Last final exam','BUSI 1110 · Final exam','Thu Apr 22, 3:30pm','KPU Langley, East building, room 1515 · until 6:30pm','Next: BUSI 1110 exam Apr 22'],
+    ['2027-06-23T23:59:00-07:00','Last day of the course','LECSS · Pre-Calculus 12','Wed Jun 23','Online, Section 53','Next: finish Pre-Calc 12 by Jun 23']
+  ];
+  var now=new Date(),end=new Date(el.dataset.end),sec=el.closest('.sec'),hero=document.getElementById('elapsed');
+  if(now>end){
+    var s=STOPS.find(function(x){return now<=new Date(x[0]);});
+    hero.textContent=hero.textContent.replace(' · '+hero.dataset.next,s?' · '+s[5]:'');
+    if(!s){sec.remove();return;}
+    end=new Date(s[0]);
+    ['h3 small','.label','.when-big','.where'].forEach(function(q,i){sec.querySelector(q).textContent=s[i+1];});
+    sec.querySelector('.upnext').className='upnext '+(s[2].indexOf('LECSS')===0?'c-lecss':'c-kpu');
+  }
+  // Count calendar days, so the morning of a class says Today.
+  var d=Math.round((new Date(end).setHours(0,0,0,0)-new Date(now).setHours(0,0,0,0))/864e5);
+  el.textContent=d>1?'In '+d+' days':d===1?'Tomorrow':d===0?'Today':'';
+})();
 </script>
 <script>
 document.querySelectorAll('.bar').forEach(function(b){var a=new Date(b.dataset.from),z=new Date(b.dataset.to),p=Math.max(0,Math.min(1,(new Date()-a)/(z-a)));
