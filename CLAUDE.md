@@ -35,7 +35,8 @@ Marketing (MRKT 1199) has no Langley in-person section in Spring 2027 — revisi
 - White and off-white surfaces only. One UI accent, `--plan #2F6FB0`. Seven flat chapter colours (`--ch-*`) for hero, timeline rules, glyph tiles. No photos, gradients or animated backgrounds. Bulb yellow only as a 32px tick on the footer rule; footer links underline in hairline grey.
 - Square 2px corners; only the app icon rounds. Caps for labels only.
 - "Where we are" is the task list (Now / Next / Later / Done): move items as they happen, and
-  update `#elapsed[data-next]` in the hero.
+  update `#elapsed[data-next]` in the hero. The "Up next" card and hero line move on by
+  themselves through `STOPS` in `index.html` (to Jun 23 2027); add new dates there.
 - Numbers are cited; sources live in the footer drawer.
 
 StudentAid BC: account created Nov 5 (SIN check ≤72h); disability status application started, verification form
